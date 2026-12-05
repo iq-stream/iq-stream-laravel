@@ -1,0 +1,12 @@
+parameters:
+
+    paths:
+        - src
+        - tests
+
+    # The level 10 is the highest level
+    level: 6
+
+    treatPhpDocTypesAsCertain: false
+
+    editorUrl: 'phpstorm://open?file=%%file%%&line=%%line%%'
