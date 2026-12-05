@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Style and static analysis, on the lowest PHP the package supports.
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.3'
+          coverage: none
+      - run: composer update --no-interaction --no-progress
+      - run: vendor/bin/php-cs-fixer fix --dry-run --diff --allow-risky=yes
+      - run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+
+  # The driver with the Laravel AI SDK, against a server in memory and a fake server over real sockets, on every
+  # supported PHP and Laravel.
+  tests:
+    name: PHP ${{ matrix.php }}, Laravel ${{ matrix.laravel }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.3', '8.4', '8.5']
+        laravel: ['12', '13']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - run: composer require --dev "laravel/framework:^${{ matrix.laravel }}.0" --no-interaction --no-update
+      - run: composer update --no-interaction --no-progress
+      - run: vendor/bin/phpunit --colors=never --exclude-group server
+
+  # An agent's answer as a browser receives it from the real server, started from its Docker image.
+  server:
+    name: Real server
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    env:
+      IQ_STREAM_TEST_IMAGE: ghcr.io/neuron-core/iq-stream:1
+      IQ_STREAM_TEST_REQUIRED: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.3'
+          coverage: none
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Pull the server image
+        run: |
+          docker pull "$IQ_STREAM_TEST_IMAGE" || {
+            echo "::error::Cannot pull $IQ_STREAM_TEST_IMAGE. Give this repository read access to the package (its settings on GitHub, 'Manage Actions access'), or make the image public."
+            exit 1
+          }
+      - run: composer update --no-interaction --no-progress
+      - run: vendor/bin/phpunit --colors=never --group server
