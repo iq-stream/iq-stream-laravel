@@ -9,7 +9,7 @@
         <testsuite name="feature">
             <directory>tests/Feature</directory>
         </testsuite>
-        <!-- Over real sockets: a fake IQ-Stream server in a process of its own, and the real server's Docker image. -->
+        <!-- Against the real server: a container of its Docker image, started by the tests (tests/Support/TestServers.php). -->
         <testsuite name="integration">
             <directory>tests/Integration</directory>
         </testsuite>
