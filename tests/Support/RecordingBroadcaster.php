@@ -14,10 +14,14 @@ use function array_values;
  */
 final class RecordingBroadcaster extends Broadcaster
 {
-    /** @var list<array{channels: list<string>, event: string, payload: array<array-key, mixed>}> */
+    /**
+     * @var list<array{channels: list<string>, event: string, payload: array<array-key, mixed>}>
+     */
     public array $broadcasts = [];
 
-    /** @var list<mixed> */
+    /**
+     * @var list<mixed>
+     */
     public array $authorized = [];
 
     public function auth($request): string

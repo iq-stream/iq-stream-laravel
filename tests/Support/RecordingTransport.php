@@ -17,10 +17,14 @@ use IQStream\Transport\Transport;
  */
 final class RecordingTransport implements Transport
 {
-    /** @var list<RecordedRequest> */
+    /**
+     * @var list<RecordedRequest>
+     */
     private array $opened = [];
 
-    /** @var list<array{stream: string, body: string}> */
+    /**
+     * @var list<array{stream: string, body: string}>
+     */
     private array $posted = [];
 
     private readonly SocketTransport $socket;

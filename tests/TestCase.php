@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace IQStream\Laravel\Tests;
 
 use Illuminate\Broadcasting\BroadcastManager;
+use Illuminate\Contracts\Container\BindingResolutionException;
 use Illuminate\Contracts\Foundation\Application;
 use IQStream\Laravel\IQStreamServiceProvider;
 use IQStream\Laravel\Publishers;
@@ -20,7 +21,7 @@ abstract class TestCase extends Orchestra
 {
     public const APP_KEY = 'demo-app';
 
-    public const APP_SECRET = 'test-app-secret-0123456789abcdef0123';
+    public const string APP_SECRET = 'test-app-secret-0123456789abcdef0123';
 
     protected RecordingBroadcaster $fallback;
 
@@ -31,6 +32,7 @@ abstract class TestCase extends Orchestra
 
     /**
      * @param Application $app
+     * @throws BindingResolutionException
      */
     protected function defineEnvironment($app): void
     {
@@ -53,13 +55,21 @@ abstract class TestCase extends Orchestra
         $this->app->make(BroadcastManager::class)->extend('recording', fn (): RecordingBroadcaster => $fallback);
     }
 
-    /** The streams this process holds open. */
+    /**
+     * The streams this process holds open.
+     *
+     * @throws BindingResolutionException
+     */
     protected function publishers(): Publishers
     {
         return $this->app->make(Publishers::class);
     }
 
-    /** Names the connection that keeps the channels that are not streams, as IQ_STREAM_BROADCAST_FALLBACK does. */
+    /**
+     * Names the connection that keeps the channels that are not streams, as IQ_STREAM_BROADCAST_FALLBACK does.
+     *
+     * @throws BindingResolutionException
+     */
     protected function fallBackTo(?string $connection): void
     {
         $this->app->make('config')->set('iq-stream.fallback', $connection);

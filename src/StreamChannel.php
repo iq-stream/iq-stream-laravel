@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace IQStream\Laravel;
 
 use Illuminate\Broadcasting\Channel;
+use IQStream\Exceptions\InvalidArgumentException;
 use IQStream\StreamId;
 use IQStream\Ticket;
 
@@ -18,7 +19,7 @@ use function substr;
 final class StreamChannel extends Channel
 {
     /** What the name of a stream's channel starts with. A stream id has no dot, so no other channel is taken. */
-    public const PREFIX = 'iq-stream.';
+    public const string PREFIX = 'iq-stream.';
 
     public function __construct(Ticket|StreamId|string $stream)
     {
@@ -34,7 +35,7 @@ final class StreamChannel extends Channel
     /**
      * The stream a channel leads to, or null for a channel of another kind.
      *
-     * @throws \IQStream\Exceptions\InvalidArgumentException for a channel named as a stream's, with an invalid id
+     * @throws InvalidArgumentException for a channel named as a stream's, with an invalid id
      */
     public static function streamOf(Channel|string $channel): ?StreamId
     {

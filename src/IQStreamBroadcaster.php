@@ -33,12 +33,12 @@ use const JSON_UNESCAPED_UNICODE;
 final class IQStreamBroadcaster implements Broadcaster
 {
     /** The events that end an answer of the Laravel AI SDK, and the outcome its stream closes with. */
-    private const LAST_EVENTS = [
+    private const array LAST_EVENTS = [
         'stream_end' => Outcome::End,
         'stream_failed' => Outcome::Fail,
     ];
 
-    private const JSON = JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE;
+    private const int JSON = JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE;
 
     private ?Broadcaster $fallback = null;
 
@@ -113,6 +113,7 @@ final class IQStreamBroadcaster implements Broadcaster
 
     /**
      * @param array<array-key, mixed> $payload
+     * @throws Throwable
      */
     private function publish(StreamId $stream, string $event, array $payload): void
     {

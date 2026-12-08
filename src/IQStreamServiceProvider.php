@@ -7,6 +7,7 @@ namespace IQStream\Laravel;
 use Illuminate\Broadcasting\BroadcastManager;
 use Illuminate\Broadcasting\Broadcasters\NullBroadcaster;
 use Illuminate\Contracts\Broadcasting\Broadcaster;
+use Illuminate\Contracts\Container\BindingResolutionException;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Queue\Events\Looping;
 use Illuminate\Queue\Events\WorkerStopping;
@@ -25,6 +26,9 @@ use function is_string;
  */
 final class IQStreamServiceProvider extends ServiceProvider
 {
+    /**
+     * @throws BindingResolutionException
+     */
     public function register(): void
     {
         $this->mergeConfigFrom(__DIR__ . '/../config/iq-stream.php', 'iq-stream');
@@ -41,6 +45,9 @@ final class IQStreamServiceProvider extends ServiceProvider
         ));
     }
 
+    /**
+     * @throws BindingResolutionException
+     */
     public function boot(): void
     {
         if ($this->app->runningInConsole()) {
@@ -62,6 +69,9 @@ final class IQStreamServiceProvider extends ServiceProvider
         });
     }
 
+    /**
+     * @throws BindingResolutionException
+     */
     private static function client(Application $app): IQClient
     {
         /** @var array<string, mixed> $config */
@@ -85,6 +95,7 @@ final class IQStreamServiceProvider extends ServiceProvider
 
     /**
      * @param array<string, mixed> $config the connection's entry in `config/broadcasting.php`
+     * @throws BindingResolutionException
      */
     private static function broadcaster(Application $app, array $config): IQStreamBroadcaster
     {
@@ -96,12 +107,17 @@ final class IQStreamServiceProvider extends ServiceProvider
         );
     }
 
+    /**
+     * @throws BindingResolutionException
+     */
     private static function fallback(Application $app, mixed $connection): Broadcaster
     {
         $name = self::filled($connection);
+
         if ($name === null) {
             return new NullBroadcaster();
         }
+
         if ($app->make('config')->get("broadcasting.connections.{$name}.driver") === 'iq-stream') {
             throw new InvalidArgumentException(
                 "The IQ-Stream fallback [{$name}] is an IQ-Stream connection: name the one that keeps your other channels, such as reverb.",
@@ -111,6 +127,9 @@ final class IQStreamServiceProvider extends ServiceProvider
         return $app->make(BroadcastManager::class)->connection($name);
     }
 
+    /**
+     * @throws BindingResolutionException
+     */
     private static function closeOpenStreams(Application $app): void
     {
         if ($app->resolved(Publishers::class)) {

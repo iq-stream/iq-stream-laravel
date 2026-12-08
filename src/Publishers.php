@@ -23,10 +23,14 @@ use function array_map;
  */
 final class Publishers
 {
-    /** @var array<string, Publisher> */
+    /**
+     * @var array<string, Publisher>
+     */
     private array $open = [];
 
-    /** @var array<string, true> the streams whose publisher gave up, until their answer ends */
+    /**
+     * @var array<string, true> the streams whose publisher gave up, until their answer ends
+     */
     private array $failed = [];
 
     private ?IQClient $client = null;
