@@ -8,6 +8,7 @@ use Illuminate\Broadcasting\BroadcastException;
 use Illuminate\Broadcasting\BroadcastManager;
 use Illuminate\Broadcasting\Channel;
 use Illuminate\Broadcasting\PrivateChannel;
+use Illuminate\Contracts\Container\BindingResolutionException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Broadcast;
 use IQStream\Exceptions\InvalidArgumentException;
@@ -22,6 +23,9 @@ use IQStream\StreamId;
  */
 final class BroadcastingTest extends TestCase
 {
+    /**
+     * @throws BindingResolutionException
+     */
     public function testAnEventOnAnotherChannelGoesToTheFallbackAndOpensNoStream(): void
     {
         $this->fallBackTo('recording');
@@ -36,6 +40,9 @@ final class BroadcastingTest extends TestCase
         $this->assertSame([], $this->publishers()->open());
     }
 
+    /**
+     * @throws BindingResolutionException
+     */
     public function testChannelRulesAndAuthorizationBelongToTheFallback(): void
     {
         $this->fallBackTo('recording');
@@ -48,6 +55,9 @@ final class BroadcastingTest extends TestCase
         $this->assertSame([$request], $this->fallback->authorized);
     }
 
+    /**
+     * @throws BindingResolutionException
+     */
     public function testWithoutAFallbackOtherChannelsAreDropped(): void
     {
         $this->fallBackTo(null);
@@ -59,6 +69,9 @@ final class BroadcastingTest extends TestCase
         $this->assertFalse($this->app->resolved(IQClient::class));
     }
 
+    /**
+     * @throws BindingResolutionException
+     */
     public function testTheFallbackCannotBeAnIQStreamConnection(): void
     {
         $this->fallBackTo('iq-stream');
@@ -69,6 +82,9 @@ final class BroadcastingTest extends TestCase
         Broadcast::on(new Channel('news'))->as('headline')->with([])->sendNow();
     }
 
+    /**
+     * @throws BindingResolutionException
+     */
     public function testAChannelNamedAsAStreamWithAnInvalidIdIsNotPublished(): void
     {
         $this->expectException(BroadcastException::class);
@@ -78,6 +94,9 @@ final class BroadcastingTest extends TestCase
             ->broadcast([new Channel('iq-stream.not a stream id')], 'text_delta', ['delta' => 'Hi']);
     }
 
+    /**
+     * @throws BindingResolutionException
+     */
     public function testAnAppThatBroadcastsNothingOnAStreamNeedsNoIQStreamSettings(): void
     {
         $this->fallBackTo('recording');
@@ -89,6 +108,9 @@ final class BroadcastingTest extends TestCase
         $this->assertCount(1, $this->fallback->broadcasts);
     }
 
+    /**
+     * @throws BindingResolutionException
+     */
     public function testAStreamWithoutIQStreamSettingsSaysWhatIsMissing(): void
     {
         $this->app->make('config')->set('iq-stream.url', null);
