@@ -1,4 +1,4 @@
-# IQ-Stream for Laravel
+# IQ-Stream for Laravel AI SDK
 
 Stream the answers of your [Laravel AI SDK](https://github.com/laravel/ai) agents to the browser through [IQ-Stream](https://iq-stream.dev). You keep calling the SDK's own `broadcastOnQueue()`, and the page shows each answer as the model writes it.
 
