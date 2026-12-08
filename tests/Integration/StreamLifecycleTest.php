@@ -8,6 +8,7 @@ use Closure;
 use Illuminate\Broadcasting\BroadcastManager;
 use Illuminate\Broadcasting\Channel;
 use Illuminate\Broadcasting\PrivateChannel;
+use Illuminate\Contracts\Container\BindingResolutionException;
 use Illuminate\Queue\Events\Looping;
 use Illuminate\Queue\Events\WorkerStopping;
 use Illuminate\Support\Facades\Broadcast;
@@ -22,6 +23,9 @@ use RuntimeException;
  */
 final class StreamLifecycleTest extends ServerTestCase
 {
+    /**
+     * @throws BindingResolutionException
+     */
     public function testAStreamOpensWithTheFirstEventAndStaysOpenUntilTheLastOne(): void
     {
         $ticket = IQStream::ticket();
@@ -45,6 +49,7 @@ final class StreamLifecycleTest extends ServerTestCase
 
     /**
      * @param Closure(self): void $over
+     * @throws BindingResolutionException
      */
     #[DataProvider('ends')]
     public function testAStreamWhoseAnswerNeverEndedIsClosedWithFail(Closure $over): void
@@ -78,6 +83,9 @@ final class StreamLifecycleTest extends ServerTestCase
         }];
     }
 
+    /**
+     * @throws BindingResolutionException
+     */
     public function testAnEventOnAStreamAndOtherChannelsReachesEach(): void
     {
         $this->fallBackTo('recording');
@@ -109,6 +117,9 @@ final class StreamLifecycleTest extends ServerTestCase
         $this->assertOneRequestEnded($second->streamId);
     }
 
+    /**
+     * @throws BindingResolutionException
+     */
     public function testTheSocketOfToOthersDoesNotReachTheBrowser(): void
     {
         $ticket = IQStream::ticket();
@@ -121,6 +132,9 @@ final class StreamLifecycleTest extends ServerTestCase
         $this->assertSame('{"delta":"Hi"}', $browser->events()[0]['data']);
     }
 
+    /**
+     * @throws BindingResolutionException
+     */
     public function testTheFallbackIsMadeOnlyWhenAnotherChannelNeedsIt(): void
     {
         $this->app->make(BroadcastManager::class)->extend('broken', fn (): never => throw new RuntimeException('Not configured.'));

@@ -23,7 +23,7 @@ final class FailingAssistant implements Agent
 {
     use Promptable;
 
-    public const ERROR = 'The provider went away.';
+    public const string ERROR = 'The provider went away.';
 
     public function instructions(): string
     {

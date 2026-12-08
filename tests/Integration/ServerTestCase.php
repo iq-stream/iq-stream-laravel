@@ -70,7 +70,9 @@ abstract class ServerTestCase extends TestCase
         return [$client, $transport];
     }
 
-    /** A browser that subscribed with the ticket, before the answer starts. */
+    /**
+     * A browser that subscribed with the ticket, before the answer starts.
+     */
     protected function browser(Ticket $ticket): Subscriber
     {
         return Subscriber::connect($this->client->url, $ticket->streamId, $ticket->token);

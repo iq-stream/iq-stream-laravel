@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace IQStream\Laravel\Tests\Integration;
 
 use Illuminate\Broadcasting\BroadcastException;
+use Illuminate\Contracts\Container\BindingResolutionException;
 use Illuminate\Support\Facades\Exceptions;
 use IQStream\IQClient;
 use IQStream\Laravel\Facades\IQStream;
@@ -28,9 +29,14 @@ use function str_repeat;
  */
 final class AgentStreamingTest extends ServerTestCase
 {
-    /** The events of a faked answer of three words. */
-    private const ANSWER = ['stream_start', 'text_start', 'text_delta', 'text_delta', 'text_delta', 'text_end', 'stream_end'];
+    /**
+     * The events of a faked answer of three words.
+     */
+    private const array ANSWER = ['stream_start', 'text_start', 'text_delta', 'text_delta', 'text_delta', 'text_end', 'stream_end'];
 
+    /**
+     * @throws BindingResolutionException
+     */
     public function testAnAnswerBroadcastOnTheQueueReachesTheBrowserAndEndsItsStream(): void
     {
         Assistant::fake(['Hello from IQ-Stream']);
@@ -47,6 +53,9 @@ final class AgentStreamingTest extends ServerTestCase
         $this->assertSame([], $this->publishers()->open());
     }
 
+    /**
+     * @throws BindingResolutionException
+     */
     public function testAnAnswerBroadcastNowReachesTheBrowserAndEndsItsStream(): void
     {
         Assistant::fake(['Hello from IQ-Stream']);
@@ -81,6 +90,9 @@ final class AgentStreamingTest extends ServerTestCase
         }
     }
 
+    /**
+     * @throws BindingResolutionException
+     */
     public function testAnAgentThatFailsOnTheQueueEndsItsStreamWithFail(): void
     {
         $ticket = IQStream::ticket();
@@ -100,6 +112,9 @@ final class AgentStreamingTest extends ServerTestCase
         $this->assertSame([], $this->publishers()->open());
     }
 
+    /**
+     * @throws BindingResolutionException
+     */
     public function testAnAgentThatFailsInTheRequestHasItsStreamEndedWithFailWhenTheRequestIsOver(): void
     {
         $ticket = IQStream::ticket();
@@ -123,6 +138,9 @@ final class AgentStreamingTest extends ServerTestCase
         $this->assertSame([], $this->publishers()->open());
     }
 
+    /**
+     * @throws BindingResolutionException
+     */
     public function testAStreamTheServerRefusesIsReportedOnceAndTheAgentStillAnswers(): void
     {
         Exceptions::fake();
