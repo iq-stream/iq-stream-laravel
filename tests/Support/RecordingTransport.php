@@ -17,7 +17,9 @@ use IQStream\Transport\Transport;
  */
 final class RecordingTransport implements Transport
 {
-    /** @var list<RecordedRequest> */
+    /**
+     * @var list<RecordedRequest>
+     */
     private array $opened = [];
 
     private readonly SocketTransport $socket;
@@ -32,7 +34,9 @@ final class RecordingTransport implements Transport
         return $this->opened[] = new RecordedRequest($stream, $this->socket->open($stream, $token, $continues));
     }
 
-    /** Short requests, such as a question after a lost connection, go to the server unrecorded: no test reads them. */
+    /**
+     * Short requests, such as a question after a lost connection, go to the server unrecorded: no test reads them.
+     */
     public function post(StreamId $stream, string $token, string $body, float $timeout, ?int $continues = null): Answer
     {
         return $this->socket->post($stream, $token, $body, $timeout, $continues);
