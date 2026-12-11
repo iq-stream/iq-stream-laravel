@@ -79,18 +79,18 @@ subscribe(ticket.url, {
       showError('The answer could not be completed.');
     }
   },
-});
+}, { events: ['text_delta'] });
 ```
 
-Each frame is an event of the Laravel AI SDK, with its name in `frame.event` (`stream_start`, `text_delta`, `tool_call`, `tool_result`, `stream_end`...) and the same data the SDK broadcasts. A plain `new EventSource(ticket.url)` works too.
+Each frame is an event of the Laravel AI SDK, with its name in `frame.event` (`stream_start`, `text_delta`, `tool_call`, `tool_result`, `stream_end`...) and the same data the SDK broadcasts. List in `events` every name the page handles: the browser's `EventSource` delivers a named event only to a listener for that name. To receive them all without a list, open the stream with the `fetchSource` of `@iq-stream/iq-stream/fetch`. A plain `new EventSource(ticket.url)` works too, with an `addEventListener()` for each name.
 
 That's it: your agent's answers are streaming.
 
 ## Good to know
 
 - **A new ticket for every message.** Each answer is a stream of its own, so don't reuse a ticket for the next one.
-- **`broadcastNow()` works too**, when you'd rather run the agent in the request. The plain `broadcast()` method, which queues every event separately, isn't supported: use `broadcastOnQueue()` or `broadcastNow()`.
-- **When the agent fails**, the page hears it at once: it receives the SDK's `stream_failed` event, and `onClose` gets an outcome of type `fail`.
+- **`broadcastNow()` works too**, when you'd rather run the agent in a job or command of your own. Not in the request that returns the ticket, though: the page would get the ticket only once the answer is over. The plain `broadcast()` method, which queues every event separately, isn't supported: use `broadcastOnQueue()` or `broadcastNow()`.
+- **When the agent fails**, the page hears it at once: it receives the SDK's `stream_failed` event when `events` lists it, and `onClose` gets an outcome of type `fail`.
 - **Leave out the events you don't need** with the SDK's own `#[WithoutBroadcasting(...)]` attribute on the agent, as usual.
 - **Browsers reach the server at another address**, such as a public hostname in front of a private one? Set it in `IQ_STREAM_PUBLIC_URL`.
 - **To see every setting**, publish the configuration file with `php artisan vendor:publish --tag=iq-stream-config`.
