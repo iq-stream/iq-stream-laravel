@@ -4,6 +4,12 @@ Stream the answers of your [Laravel AI SDK](https://github.com/laravel/ai) agent
 
 You need PHP 8.3 or later, Laravel 12 or 13 with the Laravel AI SDK, an IQ-Stream server your app can reach, and the key and secret of an app on that server.
 
+## Start with one prompt
+
+```
+Install iq-stream/iq-stream-laravel with Composer, then read https://raw.githubusercontent.com/iq-stream/iq-stream-laravel/main/skills/iq-stream-integration/SKILL.md and follow it to wire the library into this application.
+```
+
 ## 1. Install the package
 
 ```bash
