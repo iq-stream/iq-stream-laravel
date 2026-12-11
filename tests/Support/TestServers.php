@@ -23,7 +23,7 @@ use function usleep;
  * The real server the tests publish to, started from the server's Docker image: the one IQ_STREAM_TEST_URL
  * names, else a container of its own on a free port, removed when the tests end.
  *
- *   IQ_STREAM_TEST_IMAGE        the image (default ghcr.io/neuron-core/iq-stream:1)
+ *   IQ_STREAM_TEST_IMAGE        the image (default ghcr.io/iq-stream/iq-stream:1)
  *   IQ_STREAM_TEST_URL          a running server with the default settings, instead of a container
  *   IQ_STREAM_TEST_DOCKER_HOST  where the container's port is reached (default 127.0.0.1): host.docker.internal
  *                               when the tests themselves run in a container, as in Sail or a devcontainer
@@ -36,7 +36,7 @@ final class TestServers
     public const APP_SECRET = 'test-app-secret-0123456789abcdef0123';
 
     /** The image CI tests against: the latest 1.x release. */
-    private const IMAGE = 'ghcr.io/neuron-core/iq-stream:1';
+    private const IMAGE = 'ghcr.io/iq-stream/iq-stream:1';
 
     private static ServerUrl|RuntimeException|null $server = null;
 

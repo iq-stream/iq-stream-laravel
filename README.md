@@ -7,7 +7,7 @@ You need PHP 8.3 or later, Laravel 12 or 13 with the Laravel AI SDK, an IQ-Strea
 ## 1. Install the package
 
 ```bash
-composer require neuron-core/iq-stream-laravel
+composer require iq-stream/iq-stream-laravel
 ```
 
 ## 2. Configure it
@@ -59,10 +59,10 @@ The agent runs in your queue, so keep a worker running with `php artisan queue:w
 
 ## 4. Show it in the page
 
-Read the ticket with the browser client of [`@neuron-core/iq-stream`](https://www.npmjs.com/package/@neuron-core/iq-stream):
+Read the ticket with the browser client of [`@iq-stream/iq-stream`](https://www.npmjs.com/package/@iq-stream/iq-stream):
 
 ```js
-import { subscribe } from '@neuron-core/iq-stream/client';
+import { subscribe } from '@iq-stream/iq-stream/client';
 
 const ticket = await (await fetch('/chat', { method: 'POST', body })).json();
 

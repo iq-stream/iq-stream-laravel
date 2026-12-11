@@ -14,7 +14,7 @@ concurrency:
 
 env:
   # The server the tests run against: they start their own container of it.
-  IQ_STREAM_TEST_IMAGE: ghcr.io/neuron-core/iq-stream:1
+  IQ_STREAM_TEST_IMAGE: ghcr.io/iq-stream/iq-stream:1
   # Without Docker, the tests against the server fail here instead of being skipped.
   IQ_STREAM_TEST_REQUIRED: '1'
 
